@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- makes text display properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- helps layout work on different screen sizes -->
+  <title>Subjects — CDT & Business Department</title>
+
+  <!-- links css file -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- nav gets loaded in here -->
+  <div id="nav-container"></div>
+
+  <!-- hero section with background image and overlay -->
+  <section class="page-hero" style="background-image: linear-gradient(rgba(26,26,46,0.72), rgba(26,26,46,0.72)), url('images/page2.jpg');">
+    <div class="container">
+      <h1>All subjects</h1>
+      <p>Choose a subject below to expand its details: description, skills, careers, and more.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- subjects will be added here using js -->
+      <div id="subjects-list"></div>
+    </div>
+  </section>
+
+  <!-- also filled using js -->
+  <div id="access-container"></div>
+  <div id="footer-container"></div>
+
+  <button class="fab" id="fab" aria-label="Help">?</button>
+  <div class="fab-popup" id="fab-popup">
+  <h3>Need help?</h3>
+  <p>If you need support or have any questions feel free to email daniel.johnson@
+    invernessroyalacademy.org.uk.</p>
+  </div>
+
+  <script src="javascript/script.js"></script>
+  <script>
+    // loads reusable parts of the page
+    document.getElementById('nav-container').innerHTML = getNavHTML('subjects');
+    document.getElementById('access-container').innerHTML = getAccessBar();
+    document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+    const list = document.getElementById('subjects-list');
+    // this is where all subject cards will go
+
+    // loops through all subjects from the SUBJECTS object
+    Object.entries(SUBJECTS).forEach(([key, s]) => {
+
+      const row = document.createElement('div');
+      row.style.cssText = 'margin-bottom:12px;';
+      row.id = key; // used for scrolling later
+
+      // creates the subject card and its dropdown panel
+      row.innerHTML = `
+        <div class="subject-card ${s.cls}"
+             style="display:flex;align-items:center;gap:0;cursor:pointer;border-radius:12px;"
+             onclick="togglePanel('${key}')">
+          
+          <!-- little icon area -->
+          <div class="subject-card-img" style="width:72px;height:72px;flex-shrink:0;border-radius:12px 0 0 12px;">
+            <div class="subject-card-circle" style="width:44px;height:44px;">
+              <img src="images/${key}.png" alt="${s.name} icon" class="subject-card-icon">
+            </div>
+          </div>
+
+          <!-- main text part -->
+          <div class="subject-card-body" style="flex:1;padding:14px 18px;background:transparent;">
+            <div class="subject-card-name">${s.name}</div>
+            <div class="subject-card-tag">${s.tag} - ${s.level}</div>
+          </div>
+
+          <!-- show/hide text on the right -->
+          <div style="padding:0 18px;font-size:0.8rem;color:${s.dark};opacity:0.6;font-weight:600;" id="toggle-label-${key}">
+            Show details ▾
+          </div>
+        </div>
+
+        ${subjectPanelHTML(key, s)}`;
+        // this adds the hidden panel with extra info
+
+      list.appendChild(row);
+      // adds it to the page
+    });
+
+    // keeps original toggle function
+    const origToggle = window.togglePanel;
+
+    // overrides it so i can also change the label text
+    window.togglePanel = function(key) {
+      origToggle(key);
+
+      Object.keys(SUBJECTS).forEach(k => {
+        const lbl = document.getElementById(`toggle-label-${k}`);
+        const panel = document.getElementById(`panel-${k}`);
+
+        // switches between show and hide depending on state
+        if (lbl && panel) {
+          lbl.textContent = panel.classList.contains('open')
+            ? 'Hide details ▴'
+            : 'Show details ▾';
+        }
+      });
+    };
+
+    // checks if theres a hashtag in the url (like #admin)
+    const hash = location.hash.replace('#', '');
+
+    // if valid subject it auto opens it
+    if (hash && SUBJECTS[hash]) {
+      setTimeout(() => {
+        window.togglePanel(hash);
+
+        // scrolls to it smoothly
+        document.getElementById(hash)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 100); // small delay so everything loads first
+    }
+    initBurger();
+
+    document.getElementById('fab').addEventListener('click', function() {
+    document.getElementById('fab-popup').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

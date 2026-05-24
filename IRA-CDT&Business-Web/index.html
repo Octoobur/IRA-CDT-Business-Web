@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inverness Royal Academy's CDT & Business Department — Subject Choice Guide</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="nav-container"></div>
+
+  <section class="hero" style="background-image: linear-gradient(rgba(26,26,46,0.72), rgba(26,26,46,0.72)), url('images/page1.jpg');">
+    <div class="container">
+      <div class="hero-eyebrow">CDT & Business subject choice guide</div>
+      <h1>Discover your perfect subject</h1>
+      <p>Explore all CDT & Business subjects, find out what careers they lead to, and get a personalised recommendation in minutes.</p>
+      <div class="button-group">
+        <a href="quiz.html" class="button button-primary">Find my subject</a>
+        <a href="subjects.html" class="button button-outline">Browse all subjects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="mb-8">All subjects</h2>
+      <p class="mb-32">Click any subject card to find out more!</p>
+      <div class="subject-grid" id="home-subject-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <h2 class="mb-16">About the CDT & Business department</h2>
+          <p class="mb-16">The CDT (Craft, Design and Technology) and Business department offers a wide range of practical and vocational subjects for pupils at every level. Our courses are designed to develop real-world skills, combining creativity, technical ability, and commercial awareness that employers and universities value.</p>
+          <p>Whether you are drawn to technology, creativity, engineering, or business, the CDT and Business department offers subjects that suit your strengths and ambitions, helping you build skills for both practical careers and future study.</p>
+        </div>
+        <div>
+          <h2 class="mb-16">Learning, teaching &amp; assessment</h2>
+          <p class="mb-16">All CDT & Business subjects follow our school's Learning, Teaching &amp; Assessment policy, which ensures every pupil receives high-quality, inclusive education with clear expectations and regular feedback.</p>
+          <p>Assessment methods vary by subject and include practical projects, portfolios, and exams. More details are available in each subject page and in the <a href="https://www.invernessroyalacademy.org.uk/page/?title=Standards+%26amp%3B+Quality+Report&pid=59" style="color:var(--eng-accent);text-decoration:underline;">policy section</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="mb-8">Not sure where to start?</h2>
+      <p class="mb-32">Answer 25 short questions and we'll recommend the best CDT or Business subject for you.</p>
+      <a href="quiz.html" class="button button-primary" style="font-size:1rem;padding:14px 32px;">Take the quiz</a>
+    </div>
+  </section>
+
+  <div id="access-container"></div>
+  <div id="footer-container"></div>
+
+  <button class="fab" id="fab" aria-label="Help">?</button>
+  <div class="fab-popup" id="fab-popup">
+  <h3>Need help?</h3>
+  <p>If you need support or have any questions feel free to email daniel.johnson@
+    invernessroyalacademy.org.uk.</p>
+  </div>
+
+  <script src="javascript/script.js"></script>
+  <script>
+    document.getElementById('nav-container').innerHTML = getNavHTML('index');
+    initBurger();
+    document.getElementById('access-container').innerHTML = getAccessBar();
+    document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+    const grid = document.getElementById('home-subject-grid');
+    Object.entries(SUBJECTS).forEach(([key, s]) => {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = subjectCardHTML(key, s, true);
+      grid.appendChild(wrapper.firstElementChild);
+    });
+
+    document.getElementById('fab').addEventListener('click', function() {
+    document.getElementById('fab-popup').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

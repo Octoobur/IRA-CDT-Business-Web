@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- makes sure text shows properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- helps it look normal on phones and stuff -->
+  <title>Our Team — CDT & Business Department</title>
+
+  <!-- links css file from the css folder -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- nav gets put here from js -->
+  <div id="nav-container"></div>
+
+  <!-- hero section with image and dark overlay so text is readable -->
+  <section class="page-hero" style="background-image: linear-gradient(rgba(26,26,46,0.72), rgba(26,26,46,0.72)), url('images/page5.jpg');">
+    <div class="container">
+      <h1>Meet the team</h1>
+      <p>Get to know the teachers behind each CDT & Business subject.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="team-grid">
+
+        <!-- each one of these is a teacher card -->
+        <!-- data subject key connects it to the subjects in js -->
+        <div class="team-card" data-subject-key="admin">
+          <!-- initials get used for the avatar -->
+          <div class="team-avatar" data-initials="GV"></div>
+          <div class="team-name">Gavin Stuart</div>
+          <div class="team-subject">Admin &amp; IT</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="graphic">
+          <div class="team-avatar" data-initials="AC"></div>
+          <div class="team-name">Alan Corbett</div>
+          <div class="team-subject">Graphic Communication</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="npa">
+          <div class="team-avatar" data-initials="KM"></div>
+          <div class="team-name">Kirsten Mackintosh</div>
+          <div class="team-subject">NPA Business &amp; IT</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="eng">
+          <div class="team-avatar" data-initials="CP"></div>
+          <div class="team-name">Corinna Patience</div>
+          <div class="team-subject">Engineering Science</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="bm">
+          <div class="team-avatar" data-initials="HW"></div>
+          <div class="team-name">Holly Wilson</div>
+          <div class="team-subject">Business Management</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="wood">
+          <div class="team-avatar" data-initials="GN"></div>
+          <div class="team-name">Georgie Nicol</div>
+          <div class="team-subject">Practical Woodworking</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="creative">
+          <div class="team-avatar" data-initials="DJ"></div>
+          <div class="team-name">Daniel Johnson</div>
+          <div class="team-subject">Creative Industries</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="jewel">
+          <div class="team-avatar" data-initials="IM"></div>
+          <div class="team-name">Ian McCallum</div>
+          <div class="team-subject">Jewellery Making</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+        <div class="team-card" data-subject-key="jewel">
+          <div class="team-avatar" data-initials="RT"></div>
+          <div class="team-name">Robert Tallach</div>
+          <div class="team-subject">Jewellery Making</div>
+          <div class="team-bio">Bio</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- these also get filled with js -->
+  <div id="access-container"></div>
+  <div id="footer-container"></div>
+
+  <button class="fab" id="fab" aria-label="Help">?</button>
+  <div class="fab-popup" id="fab-popup">
+  <h3>Need help?</h3>
+  <p>If you need support or have any questions feel free to email daniel.johnson@
+    invernessroyalacademy.org.uk.</p>
+  </div>
+
+  <script src="javascript/script.js"></script>
+  <script>
+    // puts nav bar into the page
+    document.getElementById('nav-container').innerHTML = getNavHTML('team');
+
+    // adds accesibility bar
+    document.getElementById('access-container').innerHTML = getAccessBar();
+
+    // adds footer
+    document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+    // goes through each card and styles the avatar
+    document.querySelectorAll('.team-card').forEach(card => {
+      const key = card.dataset.subjectKey; // gets subject key
+      const avatar = card.querySelector('.team-avatar');
+
+      // gets initials or just shows ?? if missing
+      const initials = avatar.dataset.initials || '??';
+      avatar.textContent = initials;
+
+      // applies colours from subjects object in js
+      if (key && SUBJECTS[key]) {
+        const s = SUBJECTS[key];
+        avatar.style.background = s.bg;
+        avatar.style.color = s.dark;
+      }
+    });
+    initBurger();
+
+    document.getElementById('fab').addEventListener('click', function() {
+    document.getElementById('fab-popup').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

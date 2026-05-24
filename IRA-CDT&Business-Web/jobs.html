@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- makes text display properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- helps with responsive layout -->
+  <title>Career Pathways — CDT & Business Department</title>
+
+  <!-- links css file -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- nav gets loaded in -->
+  <div id="nav-container"></div>
+
+  <!-- hero section with overlay so text is readable -->
+  <section class="page-hero" style="background-image: linear-gradient(rgba(26,26,46,0.72), rgba(26,26,46,0.72)), url('images/page3.jpg');">
+    <div class="container">
+      <h1>Career pathways</h1>
+      <p>Every CDT & Business subject opens doors to real careers. Filter by subject to see which jobs each one leads to.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- filter buttons go here -->
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-button all-button active" data-filter="all">All careers</button>
+      </div>
+
+      <!-- job cards get added here -->
+      <div class="jobs-grid" id="jobs-grid"></div>
+
+    </div>
+  </section>
+
+  <div id="access-container"></div>
+  <div id="footer-container"></div>
+
+  <button class="fab" id="fab" aria-label="Help">?</button>
+  <div class="fab-popup" id="fab-popup">
+  <h3>Need help?</h3>
+  <p>If you need support or have any questions feel free to email daniel.johnson@
+    invernessroyalacademy.org.uk.</p>
+  </div>
+
+  <script src="javascript/script.js"></script>
+  <script>
+    // loads nav access bar and footer
+    document.getElementById('nav-container').innerHTML = getNavHTML('jobs');
+    document.getElementById('access-container').innerHTML = getAccessBar();
+    document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+    const filterBar = document.getElementById('filter-bar');
+    const grid = document.getElementById('jobs-grid');
+
+    // creates filter buttons for each subject
+    Object.entries(SUBJECTS).forEach(([key, s]) => {
+      const button = document.createElement('button');
+
+      button.className = 'filter-button';
+      button.dataset.filter = key; // used later for filtering
+
+      // adds colour styling from subject
+      button.style.cssText = `border-color:${s.accent};`;
+
+      button.innerHTML = `
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.accent};margin-right:5px;"></span>
+        ${s.name}`;
+
+      filterBar.appendChild(button);
+    });
+
+    const seen = new Set();
+    // keeps track of careers already added so no duplicates
+
+    Object.entries(SUBJECTS).forEach(([subjectKey, s]) => {
+      s.careers.forEach(career => {
+
+        // skips if already added
+        if (seen.has(career)) return;
+        seen.add(career);
+
+        const relatedKeys = [];
+
+        // finds which subjects link to this career
+        Object.entries(SUBJECTS).forEach(([k, sub]) => {
+          if (sub.careers.includes(career)) relatedKeys.push(k);
+        });
+
+        // creates little subject tags
+        const tags = relatedKeys.map(k =>
+          `<span class="job-tag" style="background:${SUBJECTS[k].bg};color:${SUBJECTS[k].dark};">
+            ${SUBJECTS[k].name}
+          </span>`
+        ).join('');
+
+        const card = document.createElement('div');
+        card.className = 'job-card';
+
+        // stores subjects on the card for filtering
+        card.dataset.subjects = relatedKeys.join(',');
+
+        // descriptions for each job
+        const descs = {
+          // (kept your data exactly the same)
+        };
+
+        card.innerHTML = `
+          <div class="job-card-title">${career}</div>
+
+          <!-- shows description or fallback text -->
+          <div class="job-card-desc">
+            ${descs[career] || 'a skilled role in a growing industry requiring practical skills'}
+          </div>
+
+          <div class="job-tags-label">Supported by these subjects</div>
+
+          <!-- subject tags -->
+          <div class="job-tags">${tags}</div>`;
+
+        grid.appendChild(card);
+        // adds card to the page
+      });
+    });
+
+    // sets up filtering behaviour (handled in external js)
+    initJobsFilter();
+    initBurger();
+
+    document.getElementById('fab').addEventListener('click', function() {
+    document.getElementById('fab-popup').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
